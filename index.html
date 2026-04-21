@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Options Verdict</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="masthead">
+        <div class="masthead-copy">
+          <p class="eyebrow">Judgment-first options desk</p>
+          <h1>Options Verdict</h1>
+          <p class="masthead-text">
+            A fresh options trading site built around one question: what is the strongest current
+            judgment on this setup, and how should you actually act on it?
+          </p>
+        </div>
+
+        <div class="status-card">
+          <span class="status-pulse"></span>
+          <div>
+            <strong id="connection-label">Awaiting live data</strong>
+            <p>Twelve Data powered. Built for GitHub Pages.</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <section class="panel command-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Command</p>
+              <h2>Load a market setup</h2>
+            </div>
+            <p class="panel-copy">
+              Search a stock, load daily candles, and let the site turn that into one clean overall
+              judgment plus an options trading plan.
+            </p>
+          </div>
+
+          <form id="command-form" class="command-grid">
+            <label>
+              <span>Search stocks</span>
+              <input
+                id="search-input"
+                type="text"
+                name="search"
+                placeholder="Apple, Tesla, Microsoft"
+              />
+            </label>
+
+            <label>
+              <span>Symbol</span>
+              <input id="symbol-input" type="text" name="symbol" value="MSFT" maxlength="12" />
+            </label>
+
+            <label>
+              <span>Twelve Data API key</span>
+              <input
+                id="api-key-input"
+                type="password"
+                name="apiKey"
+                placeholder="Paste your API key"
+              />
+            </label>
+
+            <label>
+              <span>Option expiry days</span>
+              <input id="days-input" type="number" min="1" step="1" value="45" />
+            </label>
+
+            <label>
+              <span>Risk-free rate %</span>
+              <input id="rate-input" type="number" min="0" step="0.01" value="4.50" />
+            </label>
+
+            <button id="analyze-button" class="primary-button" type="submit">Run Verdict</button>
+          </form>
+
+          <div id="search-results" class="search-results" aria-live="polite"></div>
+
+          <div class="quick-row">
+            <button class="ghost-button preset-button" data-symbol="MSFT" type="button">MSFT</button>
+            <button class="ghost-button preset-button" data-symbol="AAPL" type="button">AAPL</button>
+            <button class="ghost-button preset-button" data-symbol="NVDA" type="button">NVDA</button>
+            <button class="ghost-button preset-button" data-symbol="META" type="button">META</button>
+            <button id="refresh-board-button" class="ghost-button" type="button">Refresh Opportunity Board</button>
+          </div>
+
+          <p id="message-banner" class="message-banner" role="status">
+            Enter your API key and symbol to generate an overall judgment.
+          </p>
+        </section>
+
+        <section class="verdict-layout">
+          <article class="panel verdict-panel">
+            <p class="section-kicker">Overall Judgment</p>
+            <div class="verdict-header">
+              <div>
+                <h2 id="verdict-title">Waiting for a market read</h2>
+                <p id="verdict-summary" class="verdict-summary">
+                  Load a symbol to see the site's best current read on the setup.
+                </p>
+              </div>
+
+              <div class="verdict-score">
+                <span id="verdict-score">--%</span>
+                <p>bullish conviction</p>
+              </div>
+            </div>
+
+            <div class="verdict-strip">
+              <article>
+                <span>Best structure</span>
+                <strong id="best-structure">--</strong>
+              </article>
+              <article>
+                <span>Risk tone</span>
+                <strong id="risk-tone">--</strong>
+              </article>
+              <article>
+                <span>Breakout state</span>
+                <strong id="breakout-state">--</strong>
+              </article>
+              <article>
+                <span>Expected move</span>
+                <strong id="expected-move">--</strong>
+              </article>
+            </div>
+
+            <div class="verdict-actions">
+              <article class="action-card">
+                <span>What to do now</span>
+                <strong id="action-now">--</strong>
+              </article>
+              <article class="action-card">
+                <span>What would invalidate it</span>
+                <strong id="invalidation-rule">--</strong>
+              </article>
+            </div>
+          </article>
+
+          <article class="panel board-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Opportunity Board</p>
+                <h2>Highest bullish scores</h2>
+              </div>
+              <p class="panel-copy">
+                A live watchlist ranked by the same judgment engine so you can see the strongest
+                setups fast.
+              </p>
+            </div>
+
+            <div id="leaderboard" class="leaderboard">
+              <article class="board-row">
+                <strong>No rankings yet</strong>
+                <p>Refresh the board after entering your API key.</p>
+              </article>
+            </div>
+          </article>
+        </section>
+
+        <section class="analysis-layout">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Price Action</p>
+                <h2 id="chart-title">Daily candlestick map</h2>
+              </div>
+              <div class="range-group" aria-label="Chart range">
+                <button class="range-button is-active" data-range="30" type="button">1M</button>
+                <button class="range-button" data-range="90" type="button">3M</button>
+                <button class="range-button" data-range="180" type="button">6M</button>
+                <button class="range-button" data-range="252" type="button">1Y</button>
+              </div>
+            </div>
+
+            <div class="chart-frame">
+              <svg id="candlestick-chart" viewBox="0 0 960 460" preserveAspectRatio="none"></svg>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Why The Verdict</p>
+                <h2>What is driving the judgment</h2>
+              </div>
+              <p class="panel-copy">
+                Each card explains how one market factor is helping or hurting the current call.
+              </p>
+            </div>
+
+            <div id="reason-grid" class="reason-grid"></div>
+          </article>
+        </section>
+
+        <section class="execution-layout">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Execution Plan</p>
+                <h2>How to trade the judgment</h2>
+              </div>
+              <p class="panel-copy">
+                A practical breakdown of when to use stock, long calls, or spreads instead of
+                treating every setup the same way.
+              </p>
+            </div>
+
+            <div id="playbook-grid" class="playbook-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Option Readout</p>
+                <h2>Pricing and sensitivity</h2>
+              </div>
+              <p class="panel-copy">
+                Black-Scholes call pricing and key Greeks, shown only to support the main verdict.
+              </p>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-tile">
+                <span>Last close</span>
+                <strong id="last-close">--</strong>
+              </article>
+              <article class="metric-tile">
+                <span>Daily change</span>
+                <strong id="daily-change">--</strong>
+              </article>
+              <article class="metric-tile">
+                <span>RSI</span>
+                <strong id="rsi-value">--</strong>
+              </article>
+              <article class="metric-tile">
+                <span>Trend</span>
+                <strong id="trend-value">--</strong>
+              </article>
+              <article class="metric-tile">
+                <span>Call value</span>
+                <strong id="option-price">--</strong>
+              </article>
+              <article class="metric-tile">
+                <span>Delta / Theta</span>
+                <strong id="delta-theta">--</strong>
+              </article>
+            </div>
+
+            <div class="formula-card">
+              <p class="formula-line">C = N(d1)S - N(d2)Ke<sup>-rt</sup></p>
+              <p class="formula-line">d1 = [ln(S / K) + (r + sigma^2 / 2)t] / [sigma sqrt(t)]</p>
+              <p class="formula-line">d2 = d1 - sigma sqrt(t)</p>
+            </div>
+
+            <div id="math-grid" class="math-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
